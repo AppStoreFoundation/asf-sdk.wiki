@@ -1,7 +1,7 @@
 ## Getting Started
 
 To integrate the In App Billing (IAB) SDK, you only need an instance of the AppCoinsSdk interface.
-In the sample code we create the IAB SDK instance in the Application class by creating the SDK singleton.
+In the sample code, we create the IAB SDK instance in the _Application_ class by creating the SDK singleton.
 
 ```
   private final String developerAddress = "0x4fbcc5ce88493c3d9903701c143af65f54481119";
@@ -23,7 +23,7 @@ In the sample code we create the IAB SDK instance in the Application class by cr
 ```
 
 Here we use a convenient builder to create our AppCoinsSDK instance with a list consisting of two products.
-The debug flag will set the AIB SDK to use the testnet (Ropsten) instead of the mainnet.
+**The debug flag will set the AIB SDK to use the testnet (Ropsten) instead of the mainnet.**
 
 Given the Android architecture, you will have to let the SDK know each time a Purchase Flow is finished. For that, just inform the sdk:
 
@@ -35,7 +35,7 @@ Given the Android architecture, you will have to let the SDK know each time a Pu
 }
 ```
 
-AppCoinsSdk's onActivityResult will return **true** if handled, and **false** otherwise. This may be useful if you want to include further logic at this point.
+AppCoinsSdk's _onActivityResult_ will return **true** if handled, and **false** otherwise. This may be useful if you want to include further logic at this point.
 
 To start the purchase flow, you have to pass one of the previously defined *SKU_IDs*, and the activity that will be used to call the Wallet:
 
