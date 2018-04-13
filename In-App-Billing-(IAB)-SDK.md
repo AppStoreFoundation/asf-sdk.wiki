@@ -23,7 +23,7 @@ In the sample code, we create the IAB SDK instance in the _Application_ class by
 ```
 
 Here we use a convenient builder to create our AppCoinsSDK instance with a list consisting of two products.
-**The debug flag will set the AIB SDK to use the testnet (Ropsten) instead of the mainnet.**
+**The debug flag will set the IAB SDK to use the testnet (Ropsten) instead of the mainnet.**
 
 Given the Android architecture, you will have to let the SDK know each time a Purchase Flow is finished. For that, just inform the sdk:
 
