@@ -1,14 +1,17 @@
 ## Getting Started
 
 To integrate the Advertisement SDK, you only need to create an instance of the _AdsSdk_ interface.
-In the sample code, we create the Advertisement SDK instance in the _Application_ class by creating the SDK singleton. Afterwards you only need to initialise the proof-of-attention (PoA) process.
+In the sample code, we create an instance of the Advertisement SDK interface in the _Application_ class . Afterwards you only need to initialise the proof-of-attention (PoA) process.
 
 ```
+  private static AppCoinsAds adsSdk;
+
   @Override public void onCreate() {
     super.onCreate();
 
-   AdvertisementSdkSingleton.create(this, true);
-    AdvertisementSdkSingleton.getAdsSdk().init(this);
+    adsSdk = new AppCoinsAdsBuilder().withDebug(true)
+        .createAdvertisementSdk(this);
+    adsSdk.init(this);
   }
 
 ```
