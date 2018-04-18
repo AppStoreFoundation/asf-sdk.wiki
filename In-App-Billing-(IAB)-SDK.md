@@ -1,7 +1,7 @@
 ## Getting Started
 
 To integrate the In App Billing (IAB) SDK, you only need an instance of the AppCoinsSdk interface.
-In the sample code, in the sample code we just hold a static reference to the IAB SDK in the _Application_ class by creating the SDK singleton.
+In the sample code, we create an instance of the IAB SDK in the _Application_ class.
 
 ```
   public static AppCoinsIab appCoinsSdk;
