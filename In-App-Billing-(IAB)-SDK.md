@@ -1,15 +1,19 @@
 ## Getting Started
 
 To integrate the In App Billing (IAB) SDK, you only need an instance of the AppCoinsSdk interface.
-In the sample code, we create the IAB SDK instance in the _Application_ class by creating the SDK singleton.
+In the sample code, in the sample code we just hold a static reference to the IAB SDK in the _Application_ class by creating the SDK singleton.
 
 ```
+  public static AppCoinsIab appCoinsSdk;
+
   private final String developerAddress = "0x4fbcc5ce88493c3d9903701c143af65f54481119";
 
   @Override public void onCreate() {
     super.onCreate();
 
-    AppCoinsSdkSingleton.create(DEVELOPER_ADDRESS, buildSkus(), true);
+    appCoinsSdk = new AppCoinsIabBuilder(developerAddress).withSkus(buildSkus())
+        .withDebug(true)
+        .createAppCoinsIab();
   }
 
   private List<SKU> buildSkus() {
@@ -52,7 +56,7 @@ Below we provide a good pattern to follow:
     super.onActivityResult(requestCode, resultCode, data);
 
     if (appCoinsSdk.onActivityResult(requestCode, requestCode, data)) {
-      Application.appCoinsSdk.getCurrentPayment()
+      appCoinsSdk.getCurrentPayment()
           .subscribe(paymentDetails -> runOnUiThread(() -> {
             if (paymentDetails.getPaymentStatus() == PaymentStatus.SUCCESS) {
               String skuId = paymentDetails.getSkuId();
