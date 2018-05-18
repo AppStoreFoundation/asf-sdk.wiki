@@ -44,7 +44,11 @@ AppCoinsSdk's _onActivityResult_ will return **true** if handled, and **false** 
 To start the purchase flow, you have to pass one of the previously defined *SKU_IDs*, and the activity that will be used to call the Wallet:
 
 ```
-appCoinsSdk.buy(SKU_GAS, this);
+appCoinsSdk.buy(SKU_GAS, this).subscribe(() -> {
+      // In this case the buy process was triggered as expected.
+}, throwable -> {
+      // There was an error triggering the buy process.
+});
 ```
 
 And finally, we want to react to the purchase, so we can reflect that change in our App's state.
