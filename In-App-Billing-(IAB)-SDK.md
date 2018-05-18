@@ -41,7 +41,7 @@ Given the Android architecture, you will have to let the SDK know each time a Pu
 
 AppCoinsSdk's _onActivityResult_ will return **true** if handled, and **false** otherwise. This may be useful if you want to include further logic at this point.
 
-To start the purchase flow, you have to pass one of the previously defined *SKU_IDs*, and the activity that will be used to call the Wallet:
+To start the purchase flow, you have to pass one of the previously defined *SKU_IDs*, and the activity that will be used to call the Wallet (please notice, since the sdk is using RxJava, you have to subscribe the Completable returned by the sdk):
 
 ```
 appCoinsSdk.buy(SKU_GAS, this).subscribe(() -> {
